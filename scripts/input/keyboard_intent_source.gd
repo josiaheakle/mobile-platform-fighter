@@ -1,8 +1,9 @@
 class_name KeyboardIntentSource
 extends IntentSource
-## A/D move (double-tap to dash), W or Space jump, S down (press to fast-fall, hold to drop).
+## A/D move (double-tap to dash), W or Space jump, S down (press to fast-fall, hold to drop),
+## J attack (neutral only until the directional attacks exist).
 
-const KEYS: Array[Key] = [KEY_A, KEY_D, KEY_W, KEY_SPACE, KEY_S]
+const KEYS: Array[Key] = [KEY_A, KEY_D, KEY_W, KEY_SPACE, KEY_S, KEY_J]
 
 var _tick := 0
 var _was_down: Dictionary[Key, bool] = {}
@@ -26,6 +27,9 @@ func write(intent: FighterIntent, _facing: int) -> void:
 		intent.press_jump(tuning.buffer_frames)
 	if down[KEY_W] or down[KEY_SPACE]:
 		intent.jump_held = true
+
+	if just[KEY_J]:
+		intent.press_attack(FighterIntent.Dir.NEUTRAL, tuning.buffer_frames)
 
 	if just[KEY_S]:
 		intent.press_fast_fall(tuning.buffer_frames)

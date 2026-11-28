@@ -21,5 +21,8 @@ script = ExtResource("1_slab")
 size = Vector2(220, 12)
 one_way = true
 
-[node name="Spawn" type="Marker2D" parent="."]
-position = Vector2(640, 300)
+[node name="Spawn1" type="Marker2D" parent="."]
+position = Vector2(590, 300)
+
+[node name="Spawn2" type="Marker2D" parent="."]
+position = Vector2(690, 300)

@@ -2,9 +2,11 @@ class_name TouchIntentSource
 extends IntentSource
 ## Reads the on-screen joystick. A gentle push walks, a quick flick sideways dashes,
 ## a flick up jumps (keep it up for a full hop), a flick down fast-falls, holding down drops.
-## Milestone 4 adds the attack button and swipe area here.
+## A tap on the temporary attack button is a neutral attack.
+## Milestone 4 replaces it with the drag-direction attack button and the swipe area.
 
 @export var joystick: VirtualJoystick
+@export var attack_button: AttackButton
 
 var _prev := Vector2.ZERO
 ## Ticks since each axis was last inside the deadzone.
@@ -24,6 +26,9 @@ func write(intent: FighterIntent, _facing: int) -> void:
 		intent.press_jump(tuning.buffer_frames)
 	elif _flicked(stick.y, _prev.y, _rest_age.y, t):
 		intent.press_fast_fall(tuning.buffer_frames)
+
+	if attack_button.take_press():
+		intent.press_attack(FighterIntent.Dir.NEUTRAL, tuning.buffer_frames)
 
 	if stick.y <= -tuning.jump_hold_threshold:
 		intent.jump_held = true

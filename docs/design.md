@@ -23,6 +23,8 @@ Right side of the screen:
 
 There are no smash attacks. Each fighter's moves are a mix of strong tilts and neutrals (kill moves at high percent) and fast combo starters.
 
+Until milestone 4, a temporary attack button at the bottom right does a neutral attack on touch down.
+
 **Other input sources** produce the same actions:
 - Keyboard: A/D move (double-tap to dash), W or Space jump, S down; J attack (with the direction held), K special, L shield, I grab.
 - Gamepad: left stick, A jump, X attack, B special, right trigger shield, right bumper grab.

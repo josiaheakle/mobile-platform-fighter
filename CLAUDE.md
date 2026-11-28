@@ -30,7 +30,7 @@ Godot runs on Josiah's Windows laptop. The first time you need it, find the Godo
 
 ## Current milestone
 
-**Milestone 2: rig and jab.** Not started. Milestone 1 (movement) is done and was tested on Josiah's phone. Pushes to `main` deploy to https://josiaheakle.github.io/mobile-platform-fighter/. The repo is github.com/josiaheakle/mobile-platform-fighter.
+**Milestone 2: rig and jab.** Built and waiting on Josiah's phone test: the polygon rig (`Limb`, `Rig`), `MoveData` and `MoveRunner`, the jab (3/2/12, jab into jab from frame 8), polygon hit detection against a training dummy, hitstop, tinting, the debug overlay, and a temporary attack button (J on the keyboard). Milestones 0 and 1 are done. Pushes to `main` deploy to https://josiaheakle.github.io/mobile-platform-fighter/. The repo is github.com/josiaheakle/mobile-platform-fighter.
 
 The 4.6 export templates are not installed on the laptop yet (Editor → Manage Export Templates), so local web exports don't work until they are.
 

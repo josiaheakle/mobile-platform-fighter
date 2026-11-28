@@ -26,3 +26,7 @@ extends Resource
 @export var landing_frames := 4
 ## Frames the fighter ignores platforms after dropping through one.
 @export var platform_drop_frames := 10
+
+@export_group("Moves")
+## Move name -> MoveData. Names: jab (more arrive in milestone 5).
+@export var moves: Dictionary[StringName, MoveData] = {}

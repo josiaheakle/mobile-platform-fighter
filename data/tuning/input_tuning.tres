@@ -11,4 +11,5 @@ flick_threshold = 0.75
 flick_frames = 4
 jump_hold_threshold = 0.5
 down_hold_threshold = 0.6
+attack_button_radius = 70.0
 double_tap_frames = 12

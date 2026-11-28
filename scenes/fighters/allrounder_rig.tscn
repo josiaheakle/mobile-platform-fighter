@@ -1,0 +1,336 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fighter/rig.gd" id="1_u7k3h"]
+[ext_resource type="Script" path="res://scripts/fighter/limb.gd" id="2_1guu4"]
+
+[sub_resource type="Animation" id="Animation_e4qqq"]
+length = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hips/Chest:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.06981317007977318]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hips/Chest/ShoulderFront:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.6981317007977318]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hips/Chest/ShoulderFront/ElbowFront:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.6580627893946132]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Hips/Chest/ShoulderFront/ElbowFront/WristFront:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hips/Chest/ShoulderBack:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.4363323129985824]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Hips/Chest/ShoulderBack/ElbowBack:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.7453292519943295]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Hips/HipFront:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.3141592653589793]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Hips/HipFront/KneeFront:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.3839724354387525]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Hips/HipFront/KneeFront/AnkleFront:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.06981317007977318]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Hips/HipBack:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.24434609527920614]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Hips/HipBack/KneeBack:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.13962634015954636]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Hips/HipBack/KneeBack/AnkleBack:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.3839724354387525]
+}
+
+[sub_resource type="Animation" id="Animation_0sm6k"]
+length = 0.28333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hips/Chest/ShoulderFront:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.083333336, 0.28333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.6981317007977318, -0.4363323129985824, -1.53588974175501, -1.53588974175501, -0.6981317007977318]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hips/Chest/ShoulderFront/ElbowFront:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.083333336, 0.28333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.6580627893946132, -2.181661564992912, -0.03490658503988659, -0.03490658503988659, -1.6580627893946132]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hips/Chest:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.083333336, 0.28333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.06981317007977318, 0.0, 0.20943951023931956, 0.20943951023931956, 0.06981317007977318]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Hips/Chest/ShoulderBack:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.083333336, 0.28333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-0.4363323129985824, -0.08726646259971647, -0.08726646259971647, -0.4363323129985824]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vkn6h"]
+_data = {
+&"idle": SubResource("Animation_e4qqq"),
+&"jab": SubResource("Animation_0sm6k")
+}
+
+[node name="Rig" type="Node2D" unique_id=444265642]
+script = ExtResource("1_u7k3h")
+
+[node name="Hips" type="Node2D" parent="." unique_id=378829907]
+position = Vector2(0, -48)
+
+[node name="HipBack" type="Node2D" parent="Hips" unique_id=959314390]
+z_index = -1
+position = Vector2(-3, 0)
+rotation = 0.2443461
+
+[node name="ThighBack" type="Node2D" parent="Hips/HipBack" unique_id=976593755]
+script = ExtResource("2_1guu4")
+polygon = PackedVector2Array(-5.5, -2, 5.5, -2, 4.5, 25, -4.5, 25)
+shade = 0.6
+
+[node name="KneeBack" type="Node2D" parent="Hips/HipBack" unique_id=1813459846]
+position = Vector2(0, 24)
+rotation = 0.13962634
+
+[node name="ShinBack" type="Node2D" parent="Hips/HipBack/KneeBack" unique_id=270551873]
+script = ExtResource("2_1guu4")
+polygon = PackedVector2Array(-4.5, -1, 4.5, -1, 3.5, 22, -3.5, 22)
+shade = 0.6
+
+[node name="AnkleBack" type="Node2D" parent="Hips/HipBack/KneeBack" unique_id=1298283240]
+position = Vector2(0, 21)
+rotation = -0.38397244
+
+[node name="FootBack" type="Node2D" parent="Hips/HipBack/KneeBack/AnkleBack" unique_id=630429756]
+script = ExtResource("2_1guu4")
+polygon = PackedVector2Array(-4, -3, 11, -3, 11, 3, -4, 3)
+shade = 0.6
+
+[node name="Torso" type="Node2D" parent="Hips" unique_id=2035424324]
+script = ExtResource("2_1guu4")
+polygon = PackedVector2Array(-11, 4, 11, 4, 14, -31, -14, -31)
+
+[node name="Chest" type="Node2D" parent="Hips" unique_id=1363920096]
+position = Vector2(0, -29)
+rotation = 0.06981317
+
+[node name="ShoulderBack" type="Node2D" parent="Hips/Chest" unique_id=810706988]
+z_index = -1
+position = Vector2(-4, 2)
+rotation = -0.43633232
+
+[node name="UpperArmBack" type="Node2D" parent="Hips/Chest/ShoulderBack" unique_id=1311143800]
+script = ExtResource("2_1guu4")
+polygon = PackedVector2Array(-4.5, -3, 4.5, -3, 3.5, 17, -3.5, 17)
+shade = 0.6
+
+[node name="ElbowBack" type="Node2D" parent="Hips/Chest/ShoulderBack" unique_id=2133466048]
+position = Vector2(0, 16)
+rotation = -1.7453293
+
+[node name="ForearmBack" type="Node2D" parent="Hips/Chest/ShoulderBack/ElbowBack" unique_id=760140489]
+script = ExtResource("2_1guu4")
+polygon = PackedVector2Array(-3.5, -1, 3.5, -1, 3.5, 15, -3.5, 15)
+shade = 0.6
+
+[node name="WristBack" type="Node2D" parent="Hips/Chest/ShoulderBack/ElbowBack" unique_id=955445757]
+position = Vector2(0, 14)
+
+[node name="FistBack" type="Node2D" parent="Hips/Chest/ShoulderBack/ElbowBack/WristBack" unique_id=156182494]
+script = ExtResource("2_1guu4")
+polygon = PackedVector2Array(-5, -1, 5, -1, 5, 9, -5, 9)
+shade = 0.6
+
+[node name="Neck" type="Node2D" parent="Hips/Chest" unique_id=1284560173]
+position = Vector2(0, -1)
+
+[node name="Head" type="Node2D" parent="Hips/Chest/Neck" unique_id=500750205]
+script = ExtResource("2_1guu4")
+polygon = PackedVector2Array(10.624615, -7.59914, 4.4008594, -1.3753853, -4.400859, -1.3753853, -10.624615, -7.5991397, -10.624615, -16.40086, -4.4008613, -22.624615, 4.4008613, -22.624615, 10.624615, -16.40086)
+
+[node name="ShoulderFront" type="Node2D" parent="Hips/Chest" unique_id=1241615955]
+z_index = 1
+position = Vector2(4, 2)
+rotation = -0.6981317
+
+[node name="UpperArmFront" type="Node2D" parent="Hips/Chest/ShoulderFront" unique_id=2036634212]
+script = ExtResource("2_1guu4")
+polygon = PackedVector2Array(-4.5, -3, 4.5, -3, 3.5, 17, -3.5, 17)
+
+[node name="ElbowFront" type="Node2D" parent="Hips/Chest/ShoulderFront" unique_id=2111550906]
+position = Vector2(0, 16)
+rotation = -1.6580628
+
+[node name="ForearmFront" type="Node2D" parent="Hips/Chest/ShoulderFront/ElbowFront" unique_id=1348816421]
+script = ExtResource("2_1guu4")
+polygon = PackedVector2Array(-3.5, -1, 3.5, -1, 3.5, 15, -3.5, 15)
+
+[node name="WristFront" type="Node2D" parent="Hips/Chest/ShoulderFront/ElbowFront" unique_id=111230980]
+position = Vector2(0, 14)
+
+[node name="FistFront" type="Node2D" parent="Hips/Chest/ShoulderFront/ElbowFront/WristFront" unique_id=516545566]
+script = ExtResource("2_1guu4")
+polygon = PackedVector2Array(-5, -1, 5, -1, 5, 9, -5, 9)
+
+[node name="HipFront" type="Node2D" parent="Hips" unique_id=1453582950]
+position = Vector2(3, 0)
+rotation = -0.31415927
+
+[node name="ThighFront" type="Node2D" parent="Hips/HipFront" unique_id=521319450]
+script = ExtResource("2_1guu4")
+polygon = PackedVector2Array(-5.5, -2, 5.5, -2, 4.5, 25, -4.5, 25)
+
+[node name="KneeFront" type="Node2D" parent="Hips/HipFront" unique_id=1802947020]
+position = Vector2(0, 24)
+rotation = 0.38397244
+
+[node name="ShinFront" type="Node2D" parent="Hips/HipFront/KneeFront" unique_id=1171884602]
+script = ExtResource("2_1guu4")
+polygon = PackedVector2Array(-4.5, -1, 4.5, -1, 3.5, 22, -3.5, 22)
+
+[node name="AnkleFront" type="Node2D" parent="Hips/HipFront/KneeFront" unique_id=1526786209]
+position = Vector2(0, 21)
+rotation = -0.06981317
+
+[node name="FootFront" type="Node2D" parent="Hips/HipFront/KneeFront/AnkleFront" unique_id=281929034]
+script = ExtResource("2_1guu4")
+polygon = PackedVector2Array(-4, -3, 11, -3, 11, 3, -4, 3)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1828624220]
+callback_mode_process = 2
+libraries/ = SubResource("AnimationLibrary_vkn6h")

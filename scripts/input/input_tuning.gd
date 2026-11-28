@@ -20,6 +20,10 @@ extends Resource
 ## Stick down past this counts as holding down (drop through platforms).
 @export var down_hold_threshold := 0.6
 
+@export_group("Attack button")
+## Radius (px) of the temporary attack button. Touches a little outside it still count.
+@export var attack_button_radius := 70.0
+
 @export_group("Keyboard")
 ## Two taps of A or D within this many ticks dash.
 @export var double_tap_frames := 12

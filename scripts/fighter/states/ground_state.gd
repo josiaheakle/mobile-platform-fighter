@@ -8,12 +8,16 @@ func after_move() -> void:
 		fighter.change_state(&"Airborne")
 
 
-## The options every actionable ground state has: jump, drop through, dash.
+## The options every actionable ground state has: jump, attack, drop through, dash.
 ## Returns true if it changed state.
 func ground_options() -> bool:
 	var f := fighter
 	if f.intent.consume_jump():
 		f.change_state(&"JumpSquat")
+		return true
+	# Only the jab exists yet, so every attack direction gives the jab.
+	if f.intent.consume_attack() != FighterIntent.Dir.NONE:
+		f.start_attack(f.data.moves[&"jab"])
 		return true
 	if f.intent.down_held and f.on_platform:
 		f.drop_through()

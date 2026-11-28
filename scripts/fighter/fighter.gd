@@ -1,6 +1,6 @@
 class_name Fighter
 extends CharacterBody2D
-## A fighter moved only by its own velocity math. Match calls tick() once per physics frame.
+## A fighter moved only by its own velocity math. Match calls tick() then pose() once per frame.
 ## States (scripts/fighter/states/) own the behaviour and the transitions.
 
 const TICK := 1.0 / 60.0
@@ -14,11 +14,14 @@ const STATES: Dictionary[StringName, GDScript] = {
 	&"JumpSquat": preload("res://scripts/fighter/states/jump_squat.gd"),
 	&"Airborne": preload("res://scripts/fighter/states/airborne.gd"),
 	&"Land": preload("res://scripts/fighter/states/land.gd"),
+	&"Attack": preload("res://scripts/fighter/states/attack.gd"),
 }
 
 @export var data: FighterData
 @export var player_color := Color(1.0, 0.2, 0.8)
-## Placeholder rectangle until the polygon rig (milestone 2). Origin is at the feet.
+## Facing when placed at a spawn point. 1 = right, -1 = left.
+@export var start_facing := 1
+## Environment collision box (stage only, never hits). Origin is at the feet.
 @export var body_size := Vector2(48, 96)
 
 var intent: FighterIntent
@@ -31,10 +34,14 @@ var state_frame := 0
 var air_jumps_left := 0
 var fast_falling := false
 var on_platform := false
+var move_runner := MoveRunner.new()
+## Hits taken since spawning. Damage percent arrives in milestone 3.
+var hits_taken := 0
 
 var _states: Dictionary[StringName, FighterState] = {}
 var _drop_frames := 0
-var _nose: Polygon2D
+
+@onready var rig: Rig = $Rig
 
 
 func _ready() -> void:
@@ -42,7 +49,13 @@ func _ready() -> void:
 	collision_mask = 0
 	set_collision_mask_value(WORLD_LAYER, true)
 	set_collision_mask_value(PLATFORM_LAYER, true)
-	_build_placeholder_body()
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = body_size
+	shape.shape = rect
+	shape.position = Vector2(0, -body_size.y * 0.5)
+	add_child(shape)
+	rig.set_player_color(player_color)
 	for state_id in STATES:
 		var s: FighterState = STATES[state_id].new()
 		s.fighter = self
@@ -57,14 +70,46 @@ func tick() -> void:
 	move_and_slide()
 	_update_contact()
 	state.after_move()
-	_nose.scale.x = facing
+
+
+## Sets the rig to this frame's pose and tint. Runs after every fighter has moved, before hit detection.
+func pose() -> void:
+	if rig.scale.x != facing:
+		rig.scale.x = facing
+		rig.reset_physics_interpolation()
+	rig.clear_tint()
+	if move_runner.finished():
+		rig.show_pose(&"idle", 0.0)
+		return
+	var move := move_runner.move
+	rig.show_pose(move.animation, move_runner.frame * TICK)
+	match move_runner.phase():
+		MoveRunner.Phase.STARTUP:
+			rig.tint_limbs(move.hit_limbs, Rig.WINDUP_COLOR, float(move_runner.frame) / move.startup * 0.8)
+		MoveRunner.Phase.ACTIVE:
+			rig.tint_limbs(move.hit_limbs, Rig.ACTIVE_COLOR, 0.9)
+		MoveRunner.Phase.RECOVERY:
+			rig.tint_limbs(move.hit_limbs, Rig.RECOVERY_COLOR, 0.5)
 
 
 func change_state(state_id: StringName) -> void:
+	if state:
+		state.exit()
 	state = _states[state_id]
 	state_name = state_id
 	state_frame = 0
 	state.enter()
+
+
+func start_attack(move: MoveData) -> void:
+	change_state(&"Attack")
+	move_runner.start(move)
+
+
+## Called by Match when one of another fighter's moves hits this one.
+func take_hit(_move: MoveData) -> void:
+	hits_taken += 1
+	rig.tint_all(Rig.HURT_COLOR, 0.7)
 
 
 ## Puts the fighter at a point, standing still, and skips interpolation for the jump.
@@ -72,6 +117,7 @@ func place_at(point: Vector2) -> void:
 	position = point
 	velocity = Vector2.ZERO
 	fast_falling = false
+	facing = start_facing
 	change_state(&"Airborne")
 	reset_physics_interpolation()
 
@@ -123,30 +169,3 @@ func _update_contact() -> void:
 		var body := collision.get_collider() as CollisionObject2D
 		if collision.get_normal().y < -0.7 and body and body.get_collision_layer_value(PLATFORM_LAYER):
 			on_platform = true
-
-
-func _build_placeholder_body() -> void:
-	var half := body_size.x * 0.5
-	var points := PackedVector2Array([
-		Vector2(-half, -body_size.y), Vector2(half, -body_size.y),
-		Vector2(half, 0), Vector2(-half, 0),
-	])
-	var shape := CollisionShape2D.new()
-	var rect := RectangleShape2D.new()
-	rect.size = body_size
-	shape.shape = rect
-	shape.position = Vector2(0, -body_size.y * 0.5)
-	add_child(shape)
-
-	var body := Polygon2D.new()
-	body.polygon = points
-	body.color = player_color
-	add_child(body)
-
-	# A small wedge on the facing side so you can see which way the fighter looks.
-	_nose = Polygon2D.new()
-	_nose.polygon = PackedVector2Array([
-		Vector2(half, -body_size.y * 0.8), Vector2(half + 14, -body_size.y * 0.7), Vector2(half, -body_size.y * 0.6),
-	])
-	_nose.color = Color.WHITE
-	add_child(_nose)

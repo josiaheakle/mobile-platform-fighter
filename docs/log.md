@@ -2,6 +2,15 @@
 
 Newest first. A few lines per session: what changed, what was decided and why, what to check next.
 
+## 2026-11-28 (milestone 2 build)
+- Built the polygon rig, `MoveData`/`MoveRunner`, the `Attack` state, the jab, hit detection, hitstop, tinting, the debug overlay, a temporary attack button (J on the keyboard) and a training dummy (a second fighter with no input).
+- Decided: hit detection intersects limb polygons with `Geometry2D` instead of physics shape queries. That avoids any lag from physics-server syncing, and the limb polygon stays the one definition. Limbs draw themselves with `_draw()` instead of a child `Polygon2D`. The rig is posed by seeking the `AnimationPlayer` to `frame / 60` each tick instead of advancing it.
+- Jab: 3/2/12, 3 damage (4 frames hitstop), front forearm and fist, can be repeated from frame 8. Josiah agreed to these defaults.
+- Spawns moved into the gap between the platforms (590 and 690): at 540, P1 spawned onto the left platform.
+- Headless tests passed: the hit lands on frame 4, once per jab, with 4 frames of hitstop; repeated jabs keep hitting; an attack buffered in landing lag comes out; a jab from 100 px whiffs. The movement and flick tests still pass. Screenshots confirmed the pose and tint.
+- The fighters are small on screen (96 px of 720). A camera zoom may be needed when the camera work happens.
+- Next: Josiah tests on the phone.
+
 ## 2026-11-28 (milestone 1 done)
 - Josiah tested movement on the phone: "pretty good", moving on.
 - The readout's buffer counters always showed 0. Presses are consumed the tick they arrive, so the buffer only holds a press that is waiting. The readout now also shows how long ago each press arrived.
