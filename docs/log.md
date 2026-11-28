@@ -9,6 +9,8 @@ Newest first. A few lines per session: what changed, what was decided and why, w
 - The headless check is clean. A local export isn't verified, because the export templates aren't installed on the laptop. The first real export happens in CI.
 - Repo: github.com/josiaheakle/mobile-platform-fighter (public, because Pages on a free account needs it).
 - The first CI export failed with an empty "configuration errors" message. The cause was the Web preset's mobile texture compression without *Import ETC2 ASTC* in project settings, which is now on.
+- The first deploy was blocked because the `github-pages` environment's branch policy said `master`: Pages had been enabled before the first push. It now allows `main`.
+- Pages is live at https://josiaheakle.github.io/mobile-platform-fighter/.
 - Next: Josiah checks the touch test on the phone.
 
 ## 2026-11-28

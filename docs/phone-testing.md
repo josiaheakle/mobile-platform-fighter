@@ -21,7 +21,7 @@ Josiah tests on an Android phone through the **web export**. The game runs in th
 
 Josiah enables Pages in the repo settings (Source: GitHub Actions). He keeps the Pages URL open on his phone: push, wait for the workflow (about a minute), refresh.
 
-The URL: *(record it here once Pages is live)*
+The URL: https://josiaheakle.github.io/mobile-platform-fighter/
 
 ## Option B: Local network (fastest iteration)
 1. Export the web build locally (see `CLAUDE.md` → Commands).

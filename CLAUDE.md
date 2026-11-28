@@ -30,10 +30,10 @@ Godot runs on Josiah's Windows laptop. The first time you need it, find the Godo
 
 ## Current milestone
 
-**Milestone 0: pipeline.** In progress. Built: project settings, the hello-world touch scene (`scenes/main.tscn`), the custom web shell, the "Web" export preset and the GitHub Pages workflow, and a local git repo with a first commit. Left to do:
-- Josiah creates the GitHub repo, adds it as `origin` and pushes `main`.
-- Josiah enables Pages (Source: GitHub Actions).
-- The first workflow run succeeds and Josiah sees his touches on the phone.
+**Milestone 0: pipeline.** In progress. Built: project settings, the hello-world touch scene (`scenes/main.tscn`), the custom web shell, the "Web" export preset and the GitHub Pages workflow, and the GitHub repo with Pages deploying. Left to do:
+- Josiah opens https://josiaheakle.github.io/mobile-platform-fighter/ on the phone and sees his touches.
+
+The repo is github.com/josiaheakle/mobile-platform-fighter, and pushes to `main` deploy to Pages.
 
 The 4.6 export templates are not installed on the laptop yet (Editor → Manage Export Templates), so local web exports don't work until they are.
 
