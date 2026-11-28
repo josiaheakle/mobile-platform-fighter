@@ -83,6 +83,16 @@ body {
 	margin: 0 auto;
 }
 
+#build-id {
+	position: absolute;
+	bottom: 1rem;
+	width: 100%;
+	text-align: center;
+	font-size: 0.8rem;
+	letter-spacing: 0.1em;
+	color: #a080c0;
+}
+
 #tap-to-start {
 	position: absolute;
 	inset: 0;
@@ -123,7 +133,7 @@ body {
 			Your browser does not support JavaScript.
 		</noscript>
 
-		<div id="tap-to-start">TAP TO START</div>
+		<div id="tap-to-start">TAP TO START<div id="build-id"></div></div>
 
 		<div id="status">
 			<img id="status-splash" class="$GODOT_SPLASH_CLASSES" src="$GODOT_SPLASH" alt="">
@@ -132,6 +142,32 @@ body {
 		</div>
 
 		<script>
+// The deploy workflow replaces 'dev' with the commit. If the server has a newer build than
+// this page, reload once to get it (GitHub Pages lets browsers cache files for 10 minutes).
+const BUILD_ID = 'dev';
+(function () {
+	document.getElementById('build-id').textContent = 'build ' + BUILD_ID;
+	if (BUILD_ID === 'dev') {
+		return;
+	}
+	fetch('version.txt', { cache: 'no-store' }).then((r) => (r.ok ? r.text() : '')).then((latest) => {
+		latest = latest.trim();
+		if (!latest || latest === BUILD_ID) {
+			return;
+		}
+		let tried = null;
+		try {
+			tried = sessionStorage.getItem('reloaded-for');
+			sessionStorage.setItem('reloaded-for', latest);
+		} catch (err) {
+			// No storage: reload anyway, at worst once per open.
+		}
+		if (tried !== latest) {
+			location.reload();
+		}
+	}).catch(() => {});
+}());
+
 // First tap: go fullscreen and lock landscape. Both are best effort; the game runs either way.
 (function () {
 	const overlay = document.getElementById('tap-to-start');

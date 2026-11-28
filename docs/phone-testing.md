@@ -8,18 +8,27 @@ Josiah tests on an Android phone through the **web export**. The game runs in th
 - Custom HTML shell: `web/shell.html`, based on Godot's default shell, with:
   - `touch-action: none`, `overscroll-behavior: none` and `user-select: none` on `html`, `body` and the canvas, so the browser doesn't steal swipes (pull-to-refresh, scrolling, text selection).
   - A viewport meta tag with `width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no`.
-  - A "tap to start" overlay that requests fullscreen and landscape orientation lock on the first tap. Both are best effort: if the browser refuses, the game keeps running.
-- Progressive Web App enabled (fullscreen display, landscape orientation), so the game can be added to the phone's home screen and launched fullscreen. Cross-origin isolation headers off, since the single-threaded build doesn't need them.
-- The PWA's service worker caches the build. If a new deploy doesn't show up after one refresh, refresh again.
+  - A "tap to start" overlay that requests fullscreen and landscape orientation lock on the first tap. Both are best effort: if the browser refuses, the game keeps running. The overlay shows the build ID (the short commit hash, or `dev` for a local export), so Josiah can check which build he is running against `git log`.
+  - A stale-build check: on load, the page fetches `version.txt` uncached and reloads once if it names a different build.
+- Progressive Web App off. Its service worker serves the cached build first and only switches to a new one after every tab is closed, which breaks the push-and-refresh loop. Turn it back on only with an update flow that reloads into new builds.
+
+## Caching
+GitHub Pages sends `Cache-Control: max-age=600`, so browsers may reuse files for 10 minutes. The workflow's "Stamp build" step makes sure a phone never runs a stale build:
+- `index.pck` is renamed `index-<commit>.pck` and `index.html` points at it (`mainPack`), so a new build is always a new URL.
+- `index.html` gets the build ID, and `version.txt` holds it, for the stale-build check above.
+- `index.service.worker.js` is `web/unregister.service.worker.js`, which deletes the caches and unregisters the service worker that builds before 2026-11-28's caching fix installed.
+
+The engine files (`index.js`, `index.wasm`) only change with the Godot version, so caching them is harmless.
 
 ## Option A: GitHub Pages (main loop)
 `.github/workflows/web.yml`, which runs on every push to `main`:
 1. Download the Godot 4.6 Linux editor (run with `--headless`) and the matching export templates from the official `godotengine/godot` GitHub releases, and install the templates where Godot expects them (`~/.local/share/godot/export_templates/<version>/`).
    The download is cached between runs.
 2. `godot --headless --path . --import`, then `godot --headless --path . --export-release "Web" build/web/index.html`
-3. Upload `build/web` with `actions/upload-pages-artifact`, then deploy with `actions/deploy-pages`.
+3. Stamp the build (see Caching).
+4. Upload `build/web` with `actions/upload-pages-artifact`, then deploy with `actions/deploy-pages`.
 
-Josiah enables Pages in the repo settings (Source: GitHub Actions). He keeps the Pages URL open on his phone: push, wait for the workflow (about a minute), refresh.
+Pages is set to deploy from GitHub Actions. Josiah keeps the Pages URL open on his phone: push, wait for the workflow (about a minute), refresh, and check the build ID on the start overlay.
 
 The URL: https://josiaheakle.github.io/mobile-platform-fighter/
 

@@ -56,6 +56,24 @@ jobs:
           ~/godot/godot --headless --path . --export-release "Web" build/web/index.html
           test -f build/web/index.html
 
+      # Phones must never run a stale build: the game pack gets a per-commit name,
+      # the page gets the build ID (and reloads if version.txt is newer), and the
+      # service worker earlier builds installed is replaced by one that removes itself.
+      - name: Stamp build
+        run: |
+          id="${GITHUB_SHA::7}"
+          cd build/web
+          mv index.pck "index-${id}.pck"
+          sed -i \
+            -e "s/\"index.pck\"/\"index-${id}.pck\"/" \
+            -e "s/\"executable\":\"index\"/&,\"mainPack\":\"index-${id}.pck\"/" \
+            -e "s/const BUILD_ID = 'dev';/const BUILD_ID = '${id}';/" \
+            index.html
+          grep -q "\"mainPack\":\"index-${id}.pck\"" index.html
+          grep -q "const BUILD_ID = '${id}';" index.html
+          echo "${id}" > version.txt
+          cp ../../web/unregister.service.worker.js index.service.worker.js
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3

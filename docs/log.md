@@ -2,6 +2,10 @@
 
 Newest first. A few lines per session: what changed, what was decided and why, what to check next.
 
+## 2026-11-28 (stale builds on the phone)
+- The phone kept showing the milestone 0 build after milestone 1 deployed. Godot's PWA service worker serves the cache first and only switches after all tabs close. On top of that, Pages lets browsers cache for 10 minutes.
+- Turned the PWA off (no home-screen install for now) and added a "Stamp build" CI step: a per-commit pack name, a build ID on the start overlay, a `version.txt` reload check, and a self-removing service worker to clear the old one off the phone.
+
 ## 2026-11-28 (milestone 1 build)
 - Built movement: `Match` tick order, `Fighter` with a state machine (`Idle`, `Walk`, `Run`, `JumpSquat`, `Airborne`, `Land`), `FighterIntent` with a press buffer, keyboard and touch sources, a floating `VirtualJoystick`, `Slab` stage pieces, `FighterData` and `InputTuning` resources, and a temporary debug label.
 - Starting numbers: walk 300, run 560, air 360 px/s; gravity 3000; full hop 220, short hop 100, double jump 200 px; jump squat 4 frames; landing 4 frames. Hops come out about 5% higher than set (per-frame integration).
