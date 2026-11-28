@@ -7,7 +7,9 @@ Newest first. A few lines per session: what changed, what was decided and why, w
 - `web/shell.html` is Godot 4.6's own default shell (`misc/dist/html/full-size.html`) with the touch CSS, viewport meta and tap-to-start overlay added.
 - PWA cross-origin isolation is off: the single-threaded build doesn't need it, and it avoids a service-worker reload on first load.
 - The headless check is clean. A local export isn't verified, because the export templates aren't installed on the laptop. The first real export happens in CI.
-- Next: Josiah creates the GitHub repo and enables Pages, then checks the touch test on the phone.
+- Repo: github.com/josiaheakle/mobile-platform-fighter (public, because Pages on a free account needs it).
+- The first CI export failed with an empty "configuration errors" message. The cause was the Web preset's mobile texture compression without *Import ETC2 ASTC* in project settings, which is now on.
+- Next: Josiah checks the touch test on the phone.
 
 ## 2026-11-28
 - Project created in Godot 4.6 (GL Compatibility).

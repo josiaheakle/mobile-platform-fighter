@@ -6,6 +6,7 @@
 - Physics interpolation on (Project Settings → Physics → Common), so movement renders smoothly on phones whose screens aren't exactly 60 Hz.
 - Display: 1280×720 base, stretch mode `canvas_items`, aspect `expand`, landscape orientation.
 - Input Devices → Pointing → *Emulate Touch From Mouse* on, so touch controls work with the mouse on the laptop.
+- Rendering → Textures → *Import ETC2 ASTC* on. The Web preset compresses textures for mobile, and export refuses to run without this setting.
 - The 3D physics engine setting is irrelevant (the game is 2D).
 
 ## Folder layout
