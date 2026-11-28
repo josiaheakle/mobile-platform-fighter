@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="InputTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/input/input_tuning.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+buffer_frames = 5
+joystick_radius = 90.0
+stick_deadzone = 0.2
+flick_threshold = 0.75
+flick_frames = 4
+jump_hold_threshold = 0.5
+down_hold_threshold = 0.6
+double_tap_frames = 12

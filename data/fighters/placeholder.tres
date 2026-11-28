@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FighterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/fighter/fighter_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+display_name = "Placeholder"
+walk_speed = 300.0
+run_speed = 560.0
+traction = 3000.0
+air_speed = 360.0
+gravity = 3000.0
+max_fall_speed = 900.0
+fast_fall_speed = 1400.0
+jump_squat_frames = 4
+full_hop_height = 220.0
+short_hop_height = 100.0
+double_jump_height = 200.0
+air_jumps = 1
+landing_frames = 4
+platform_drop_frames = 10

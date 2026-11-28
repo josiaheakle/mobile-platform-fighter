@@ -1,0 +1,18 @@
+class_name FighterState
+extends RefCounted
+## One fighter state. tick() runs before the fighter moves, after_move() right after.
+## A state changes state by calling fighter.change_state().
+
+var fighter: Fighter
+
+
+func enter() -> void:
+	pass
+
+
+func tick() -> void:
+	pass
+
+
+func after_move() -> void:
+	pass

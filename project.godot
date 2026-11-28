@@ -27,6 +27,14 @@ window/handheld/orientation=0
 
 pointing/emulate_touch_from_mouse=true
 
+[layer_names]
+
+2d_physics/layer_1="World"
+2d_physics/layer_2="Platforms"
+2d_physics/layer_3="Hurtboxes"
+2d_physics/layer_4="Hitboxes"
+2d_physics/layer_5="Blast zone"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
@@ -40,3 +48,4 @@ rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.05, 0.03, 0.1, 1)

@@ -1,14 +1,53 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=9 format=3]
 
-[ext_resource type="Script" path="res://scripts/ui/touch_test.gd" id="1_touch"]
+[ext_resource type="Script" path="res://scripts/core/match.gd" id="1_match"]
+[ext_resource type="PackedScene" path="res://scenes/stages/flat_stage.tscn" id="2_stage"]
+[ext_resource type="PackedScene" path="res://scenes/fighters/placeholder.tscn" id="3_fighter"]
+[ext_resource type="Script" path="res://scripts/ui/virtual_joystick.gd" id="4_joystick"]
+[ext_resource type="Script" path="res://scripts/ui/debug_label.gd" id="5_debug"]
+[ext_resource type="Script" path="res://scripts/input/keyboard_intent_source.gd" id="6_keyboard"]
+[ext_resource type="Script" path="res://scripts/input/touch_intent_source.gd" id="7_touch"]
+[ext_resource type="Resource" path="res://data/tuning/input_tuning.tres" id="8_tuning"]
 
 [node name="Main" type="Node2D"]
-script = ExtResource("1_touch")
+script = ExtResource("1_match")
 
-[node name="Info" type="Label" parent="."]
-offset_left = 24.0
-offset_top = 16.0
-offset_right = 824.0
-offset_bottom = 64.0
-theme_override_font_sizes/font_size = 28
-text = "FPS"
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+process_callback = 0
+
+[node name="Stage" parent="." instance=ExtResource("2_stage")]
+
+[node name="Fighter" parent="." instance=ExtResource("3_fighter")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Joystick" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_joystick")
+tuning = ExtResource("8_tuning")
+
+[node name="Debug" type="Label" parent="UI"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 900.0
+offset_bottom = 160.0
+theme_override_font_sizes/font_size = 16
+script = ExtResource("5_debug")
+
+[node name="Input" type="Node" parent="."]
+
+[node name="Keyboard" type="Node" parent="Input"]
+script = ExtResource("6_keyboard")
+tuning = ExtResource("8_tuning")
+
+[node name="Touch" type="Node" parent="Input" node_paths=PackedStringArray("joystick")]
+script = ExtResource("7_touch")
+tuning = ExtResource("8_tuning")
+joystick = NodePath("../../UI/Joystick")

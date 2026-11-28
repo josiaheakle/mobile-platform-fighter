@@ -2,6 +2,13 @@
 
 Newest first. A few lines per session: what changed, what was decided and why, what to check next.
 
+## 2026-11-28 (milestone 1 build)
+- Built movement: `Match` tick order, `Fighter` with a state machine (`Idle`, `Walk`, `Run`, `JumpSquat`, `Airborne`, `Land`), `FighterIntent` with a press buffer, keyboard and touch sources, a floating `VirtualJoystick`, `Slab` stage pieces, `FighterData` and `InputTuning` resources, and a temporary debug label.
+- Starting numbers: walk 300, run 560, air 360 px/s; gravity 3000; full hop 220, short hop 100, double jump 200 px; jump squat 4 frames; landing 4 frames. Hops come out about 5% higher than set (per-frame integration).
+- A headless scripted test (kept outside the repo) passed: walk, dash, both hop heights, double jump, fast-fall, standing on, dropping through and jumping up through platforms, walking off the edge, the out-of-bounds reset, and the joystick flick detection.
+- Short hop needs releasing jump within the 4-frame jump squat, which may be hard by flick. If so, the fix is tuning or a different short-hop rule.
+- Next: Josiah tests on the phone.
+
 ## 2026-11-28 (milestone 1 planning)
 - Milestone 0 is done: Josiah tested the touch test on his phone from the Pages URL.
 - Decided for milestone 1:
