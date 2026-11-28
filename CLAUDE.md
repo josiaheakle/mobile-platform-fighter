@@ -30,7 +30,7 @@ Godot runs on Josiah's Windows laptop. The first time you need it, find the Godo
 
 ## Current milestone
 
-**Milestone 1: movement.** Built and waiting on Josiah's phone test: one stage with two one-way platforms, a placeholder rectangle fighter (walk, dash into run, short/full hop, double jump, fast-fall, drop-through), keyboard input and a temporary floating joystick, all tuning in `data/`. Milestone 0 (pipeline) is done: pushes to `main` deploy to https://josiaheakle.github.io/mobile-platform-fighter/. The repo is github.com/josiaheakle/mobile-platform-fighter.
+**Milestone 2: rig and jab.** Not started. Milestone 1 (movement) is done and was tested on Josiah's phone. Pushes to `main` deploy to https://josiaheakle.github.io/mobile-platform-fighter/. The repo is github.com/josiaheakle/mobile-platform-fighter.
 
 The 4.6 export templates are not installed on the laptop yet (Editor → Manage Export Templates), so local web exports don't work until they are.
 

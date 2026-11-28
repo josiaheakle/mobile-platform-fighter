@@ -101,7 +101,7 @@ res://
 For now the camera is fixed on the 1280×720 stage area. Later: a `Camera2D` that frames all living fighters with padding, smoothed, clamped to the stage's camera bounds. Screen shake comes from `CombatTuning` and is scaled by knockback.
 
 ## Debug overlay
-Until milestone 2, a temporary `DebugLabel` shows FPS, state and frame, velocity, floor and platform contact, air jumps, fast-fall and the intent. The full overlay is toggled with a key and a small on-screen button. It shows, per fighter: state name, move and frame (e.g. `ftilt 5/3/12 · frame 6`), velocity, percent, and the current intent. It also has an FPS counter and draws active hitboxes and hurtboxes. Build it in milestone 2 and keep it working.
+Until milestone 2, a temporary `DebugLabel` shows FPS, state and frame, velocity, floor and platform contact, air jumps, fast-fall and the intent: stick, held values, how long ago each press arrived, and what is waiting in the buffer. The full overlay is toggled with a key and a small on-screen button. It shows, per fighter: state name, move and frame (e.g. `ftilt 5/3/12 · frame 6`), velocity, percent, and the current intent. It also has an FPS counter and draws active hitboxes and hurtboxes. Build it in milestone 2 and keep it working.
 
 ## Build order
 

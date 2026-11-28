@@ -2,6 +2,11 @@
 
 Newest first. A few lines per session: what changed, what was decided and why, what to check next.
 
+## 2026-11-28 (milestone 1 done)
+- Josiah tested movement on the phone: "pretty good", moving on.
+- The readout's buffer counters always showed 0. Presses are consumed the tick they arrive, so the buffer only holds a press that is waiting. The readout now also shows how long ago each press arrived.
+- Next: milestone 2 (rig and jab).
+
 ## 2026-11-28 (stale builds on the phone)
 - The phone kept showing the milestone 0 build after milestone 1 deployed. Godot's PWA service worker serves the cache first and only switches after all tabs close. On top of that, Pages lets browsers cache for 10 minutes.
 - Turned the PWA off (no home-screen install for now) and added a "Stamp build" CI step: a per-commit pack name, a build ID on the start overlay, a `version.txt` reload check, and a self-removing service worker to clear the old one off the phone.
