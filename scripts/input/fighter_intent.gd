@@ -79,9 +79,7 @@ func describe() -> String:
 	for press in _since:
 		var age := _since[press]
 		last.append("%s %s" % [press, "-" if age < 0 else "%.1fs ago" % (age / 60.0)])
-	return "move (%.2f, %.2f)  jump %s  down %s
-last press: %s
-waiting in buffer: jump %d  fast-fall %d  dash %d" % [
+	return "move (%.2f, %.2f)  jump %s  down %s\nlast press: %s\nwaiting in buffer: jump %d  fast-fall %d  dash %d" % [
 		move.x, move.y,
 		"held" if jump_held else "-",
 		"held" if down_held else "-",
