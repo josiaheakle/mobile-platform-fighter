@@ -107,7 +107,7 @@ Toggled with a key and a small on-screen button. It shows, per fighter: state na
    - Add a GitHub Actions workflow that downloads Godot 4.6 and its export templates, exports the Web preset and deploys to GitHub Pages.
    - A hello-world `main.tscn` that shows touch points and FPS.
    - Done when Josiah opens the Pages URL on his phone and sees his touches.
-1. **Movement:** a flat stage with two one-way platforms, a placeholder rectangle fighter with walk, run, jump (short hop vs full hop by hold length), double jump, fast-fall and drop-through, driven by the keyboard source and a temporary on-screen joystick.
+1. **Movement:** one flat stage with two one-way platforms and a fixed camera. A placeholder rectangle fighter with walk, dash into run (quick joystick flick, or double-tap on the keyboard), jump (short hop vs full hop by hold length), double jump, fast-fall and drop-through. Air movement is just the fighter's air speed. Driven by the keyboard source and a temporary on-screen joystick.
 2. **Rig and jab:** the polygon rig, `Limb`, `MoveRunner`, `MoveData` for the jab, hit detection against the training dummy, hitstop, tinting, and the debug overlay.
 3. **Damage and stocks:** percent, knockback, hitstun, blast zones, respawn, stocks, HUD percent cards, and the `DummyIntentSource`.
 4. **Touch controls:** the full `TouchIntentSource` (joystick, attack drag button, swipe area, shield hold), tuning values in `InputTuning`, and a touch debug view showing the gesture recognizer's readings.

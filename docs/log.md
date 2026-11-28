@@ -2,6 +2,13 @@
 
 Newest first. A few lines per session: what changed, what was decided and why, what to check next.
 
+## 2026-11-28 (milestone 1 planning)
+- Milestone 0 is done: Josiah tested the touch test on his phone from the Pages URL.
+- Decided for milestone 1:
+  - Dash is a quick joystick flick; a gentle push walks. On the keyboard, a double-tap dashes.
+  - Air movement is just air speed, nothing more for now.
+  - One stage, and the camera stays fixed.
+
 ## 2026-11-28 (milestone 0)
 - Added project settings, the touch-test `main.tscn`, `web/shell.html`, the "Web" export preset and `.github/workflows/web.yml`. Ran `git init` and made the first commit.
 - `web/shell.html` is Godot 4.6's own default shell (`misc/dist/html/full-size.html`) with the touch CSS, viewport meta and tap-to-start overlay added.

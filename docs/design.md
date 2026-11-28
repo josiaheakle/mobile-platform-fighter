@@ -5,7 +5,7 @@ A simple, mobile-first platform fighter for 2–4 players (the prototype is 1 pl
 
 ## Controls (touch)
 
-Left side of the screen: a **virtual joystick**. It handles move left and right, jumping (flick up), fast-fall (flick down in the air) and dropping through platforms (hold down on a platform).
+Left side of the screen: a **virtual joystick**. It handles walking (push sideways), dashing into a run (quick flick sideways), jumping (flick up), fast-fall (flick down in the air) and dropping through platforms (hold down on a platform).
 
 Right side of the screen:
 
@@ -24,7 +24,7 @@ Right side of the screen:
 There are no smash attacks. Each fighter's moves are a mix of strong tilts and neutrals (kill moves at high percent) and fast combo starters.
 
 **Other input sources** produce the same actions:
-- Keyboard: A/D move, W or Space jump, S down; J attack (with the direction held), K special, L shield, I grab.
+- Keyboard: A/D move (double-tap to dash), W or Space jump, S down; J attack (with the direction held), K special, L shield, I grab.
 - Gamepad: left stick, A jump, X attack, B special, right trigger shield, right bumper grab.
 
 ## Open questions (decide by playing)
